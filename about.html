@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALISU FARM | About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-flex">
+            <div class="logo-area">
+                <h1>SALISU FARM</h1>
+                <p class="tagline">Fresh & healthy poultry</p>
+            </div>
+            <button class="mobile-menu-btn" id="menuToggle">☰</button>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCountNav">0</span>)</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-hero">
+            <div class="container">
+                <h2>Our Story</h2>
+                <p>Dedicated to quality poultry farming since 2015</p>
+            </div>
+        </section>
+
+        <section class="about-content">
+            <div class="container">
+                <div class="about-grid">
+                    <div>
+                        <h3>Who We Are</h3>
+                        <p>SALISU FARM started as a small family farm with a vision to provide the highest quality poultry products to our community. Today, we've grown into a trusted name in sustainable poultry farming, but our commitment to quality and ethical practices remains unchanged.</p>
+                        <p>We raise our chickens in free-range environments, allowing them to roam naturally and develop strong, healthy muscles. Our eggs are collected daily, ensuring maximum freshness and nutritional value.</p>
+                        <div class="values-list">
+                            <h4>Our Values</h4>
+                            <li>🌱 Sustainable farming practices</li>
+                            <li>🐔 Animal welfare first</li>
+                            <li>🥚 Freshness guaranteed</li>
+                            <li>🤝 Community focused</li>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=550&h=400&fit=crop" alt="Farmer at SALISU FARM" class="img-responsive rounded">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" style="background: var(--gray-light);">
+            <div class="container">
+                <div class="section-header">
+                    <h3>Our Farm by the Numbers</h3>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h4>10+ Years</h4>
+                        <p>Of farming excellence</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🐔</div>
+                        <h4>5,000+</h4>
+                        <p>Happy chickens raised annually</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🥚</div>
+                        <h4>1M+</h4>
+                        <p>Eggs delivered</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>SALISU FARM</h3>
+                <p>Quality poultry since 2015.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>📞 +234 801 234 5678</p>
+                <p>✉️ hello@salisufarm.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SALISU FARM. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        document.getElementById('menuToggle')?.addEventListener('click', () => {
+            document.getElementById('mainNav').classList.toggle('open');
+        });
+        function updateNavCartCount() {
+            const cart = JSON.parse(localStorage.getItem('salisuCart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelectorAll('#cartCountNav').forEach(span => span.innerText = totalItems);
+        }
+        updateNavCartCount();
+    </script>
+</body>
+</html>

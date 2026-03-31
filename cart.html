@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SALISU FARM | Shopping Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional cart-specific styles */
+        .cart-page {
+            padding: 4rem 0;
+            min-height: 60vh;
+        }
+        
+        .cart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .cart-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 0.8fr;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f5f5f5;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .cart-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 0.8fr;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        
+        .cart-item:hover {
+            background: #fafafa;
+        }
+        
+        .product-name {
+            font-weight: 600;
+            color: #2c3e2c;
+        }
+        
+        .product-description {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        
+        .quantity-btn:hover {
+            background: #2b5e2b;
+            color: white;
+            border-color: #2b5e2b;
+        }
+        
+        .quantity-number {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.2s;
+        }
+        
+        .remove-btn:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .cart-summary {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            text-align: right;
+        }
+        
+        .total-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #2b5e2b;
+            margin: 1rem 0;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .empty-cart h3 {
+            font-size: 1.8rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #2b5e2b;
+            color: #2b5e2b;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-outline:hover {
+            background: #2b5e2b;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-header {
+                display: none;
+            }
+            
+            .cart-item {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            
+            .quantity-controls {
+                justify-content: center;
+            }
+            
+            .cart-summary {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-flex">
+            <div class="logo-area">
+                <h1>SALISU FARM</h1>
+                <p class="tagline">Fresh & healthy poultry</p>
+            </div>
+            <button class="mobile-menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="cart.html" class="active">Cart (<span id="cartCountNav">0</span>)</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="cart-page">
+            <div class="container">
+                <div class="section-header">
+                    <h3>Your Shopping Cart</h3>
+                    <p>Review and manage your items</p>
+                </div>
+                <div id="cartContainer"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>SALISU FARM</h3>
+                <p>Quality poultry since 2015. We deliver farm freshness straight to your table.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact info</h4>
+                <p>📞 +234 801 234 5678</p>
+                <p>✉️ hello@salisufarm.com</p>
+                <p>📍 12 Poultry Road, Ibadan, Nigeria</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SALISU FARM. All rights reserved. Freshness guaranteed.</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+<script>
+    // Product Data - Prices in Naira (₦)
+    const products = [
+        { id: 1, name: "Fresh Free-Range Eggs (Tray)", price: 7500, image: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=300&h=200&fit=crop", description: "30 fresh eggs from free-range hens" },
+        { id: 2, name: "Whole Organic Chicken", price: 18500, image: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=300&h=200&fit=crop", description: "2-3 kg, hormone-free, ready to cook" },
+        { id: 3, name: "Chicken Breast (500g)", price: 9500, image: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=300&h=200&fit=crop", description: "Boneless, skinless chicken breast" },
+        { id: 4, name: "Farm Fresh Eggs (Dozen)", price: 4500, image: "https://images.unsplash.com/photo-1498654077810-12c21d4d6dc3?w=300&h=200&fit=crop", description: "12 large organic eggs" },
+        { id: 5, name: "Chicken Thighs (4 pcs)", price: 8500, image: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=300&h=200&fit=crop", description: "Juicy chicken thighs, skin-on" },
+        { id: 6, name: "Poultry Feed (25kg)", price: 32500, image: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=300&h=200&fit=crop", description: "Premium organic poultry feed" }
+    ];
+
+    function formatNaira(amount) {
+        return '₦' + amount.toLocaleString('en-NG');
+    }
+
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        if (!grid) return;
+        
+        grid.innerHTML = products.map(product => `
+            <div class="product-card">
+                <img src="${product.image}" alt="${product.name}" class="product-img" style="width: 100%; height: 200px; object-fit: cover;">
+                <div class="product-info" style="padding: 1rem;">
+                    <h3 class="product-title">${product.name}</h3>
+                    <p class="product-desc" style="color: #666; font-size: 0.9rem; margin: 0.5rem 0;">${product.description}</p>
+                    <p class="product-price" style="font-size: 1.3rem; font-weight: bold; color: #2b5e2b; margin: 0.5rem 0;">${formatNaira(product.price)}</p>
+                    <button class="add-to-cart-btn" onclick="addToCart(${product.id})" style="width: 100%; padding: 10px; background: #2b5e2b; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                        Add to Cart 🛒
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    renderProducts();
+    
+    // Mobile menu toggle
+    document.getElementById('menuToggle')?.addEventListener('click', () => {
+        document.getElementById('mainNav').classList.toggle('open');
+    });
+    
+    // Update cart count on load
+    updateCartCount();
+</script>

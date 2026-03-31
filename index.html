@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SALISU FARM | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-flex">
+            <div class="logo-area">
+                <h1>SALISU FARM</h1>
+                <p class="tagline">Fresh & healthy poultry</p>
+            </div>
+            <button class="mobile-menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+            <nav class="main-nav" id="mainNav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCountNav">0</span>)</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <span class="badge">Premium Poultry</span>
+                    <h2>Farm-fresh eggs & organic chicken</h2>
+                    <p>At SALISU FARM, we raise healthy, free-range poultry with care. Quality, sustainability, and taste — delivered to your doorstep.</p>
+                    <div class="hero-buttons">
+                        <a href="shop.html" class="btn btn-primary">Shop now</a>
+                        <a href="contact.html" class="btn btn-outline">Get in touch</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="image-100.jpg" alt="SALISU FARM healthy chickens" class="img-responsive rounded">
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h3>Why choose us</h3>
+                    <p>Your trusted partner in poultry excellence</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🥚</div>
+                        <h4>100% Fresh Eggs</h4>
+                        <p>Daily collection, never stored more than 24 hours. Rich yolk, superior taste.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🐔</div>
+                        <h4>Free-range chickens</h4>
+                        <p>Humane raising methods, no antibiotics, natural grain feed.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚚</div>
+                        <h4>Fast delivery</h4>
+                        <p>Same-day delivery across city. Wholesale & retail options available.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="farm-snapshot">
+            <div class="container snapshot-flex">
+                <div class="snapshot-img">
+                    <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=550&h=400&fit=crop" alt="Modern poultry house at SALISU FARM" class="img-responsive rounded">
+                </div>
+                <div class="snapshot-text">
+                    <h3>Modern farming, traditional care</h3>
+                    <p>Our farm spans over 5 acres of green pastures, equipped with climate-controlled coops and 24/7 veterinary supervision. We combine innovation with ethical practices to bring you the highest quality poultry products.</p>
+                    <ul class="check-list">
+                        <li>✔️ Non-GMO feed</li>
+                        <li>✔️ Hormone-free stock</li>
+                        <li>✔️ Regular health checks</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container cta-box">
+                <h3>Want fresh poultry products every week?</h3>
+                <p>Subscribe to our farm newsletter & get 10% off your first order.</p>
+                <a href="contact.html" class="btn btn-secondary">Contact us now →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>SALISU FARM</h3>
+                <p>Quality poultry since 2015. We deliver farm freshness straight to your table.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact info</h4>
+                <p>📞 +234 8133 86061</p>
+                <p>✉️ salisu@gmail.com</p>
+                <p>📍 12 Poultry Road, Ibadan, Nigeria</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SALISU FARM. All rights reserved. Freshness guaranteed.</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        if(menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('open');
+            });
+        }
+        function updateNavCartCount() {
+            const cart = JSON.parse(localStorage.getItem('salisuCart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartSpans = document.querySelectorAll('#cartCountNav');
+            cartSpans.forEach(span => { if(span) span.innerText = totalItems; });
+        }
+        updateNavCartCount();
+        window.addEventListener('storage', updateNavCartCount);
+    </script>
+</body>
+</html>
